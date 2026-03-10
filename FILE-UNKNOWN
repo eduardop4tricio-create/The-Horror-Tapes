@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Savana 00:00 - O Mistério do Cheetos</title>
+    <style>
+        body {
+            background-color: #050a1b; /* Azul Meia-Noite */
+            color: #ffffff;
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+            margin: 0;
+            overflow: hidden; /* Para o jogo não fugir da tela */
+        }
+
+        #cenario-savana {
+            width: 100%;
+            height: 80vh;
+            background: linear-gradient(to bottom, #050a1b, #1a2a6c);
+            position: relative;
+            border-bottom: 5px solid #2d5a27; /* Grama da Savana */
+        }
+
+        /* IA 3: O Botão de Feedback no Canto */
+        #btn-feedback {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px;
+            background-color: #ff4444;
+            color: white;
+            border: 3px solid white;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* IA 3: As Fogueiras Seguras */
+        .fogueira {
+            position: absolute;
+            bottom: 20px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #44ccff, transparent);
+            animation: brilho 2s infinite;
+        }
+
+        @keyframes brilho {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+
+        #aviso-kids {
+            background: #222;
+            padding: 10px;
+            font-size: 14px;
+            color: #00ff00;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="aviso-kids">🛡️ MODO KIDS ATIVADO (6-10 ANOS) - COLABORAÇÃO POPPY PLAYTIME</div>
+
+    <h1>🌳 SAVANA DA MEIA-NOITE 🌑</h1>
+    <p>Aperte ESPAÇO para se Fingir de Morto!</p>
+
+    <div id="cenario-savana">
+        <!-- Fogueiras Espalhadas -->
+        <div class="fogueira" style="left: 20%;">🔥</div>
+        <div class="fogueira" style="left: 80%;">🔥</div>
+        
+        <!-- IA 1: O Jogador (Você) -->
+        <div id="player" style="position:absolute; bottom:30px; left:50%; font-size:40px;">🧍</div>
+    </div>
+
+    <button id="btn-feedback" onclick="abrirFeedback()">⚠️ REPORTAR BUG</button>
+
+    <script>
+        function abrirFeedback() {
+            // IA 2: Pausa o jogo para o feedback
+            alert("PAUSADO: IA 1 e IA 2 estão ouvindo seu relatório...");
+            let bug = prompt("O que aconteceu de estranho na Savana?");
+            if(bug) {
+                alert("Obrigado! A equipe vai consertar isso agora.");
+            }
+        }
+
+        // IA 1: Teste de AFK (10 segundos)
+        let timerAFK = 0;
+        setInterval(() => {
+            timerAFK++;
+            if(timerAFK >= 10) {
+                alert("PLICK! O The Faker está vindo!");
+                timerAFK = 0;
+            }
+        }, 1000);
+
+        document.onmousemove = () => timerAFK = 0;
+    </script>
+</body>
+</html>
+2100:00document.onmousemove// IA 3: Sistema de Abrir Gavetas Amassadas
+function abrirGaveta(id) {
+    console.log("IA 1: Testando colisão com a gaveta " + id);
+    
+    // Animação da gaveta rangendo
+    tocarSom('ranger_madeira.mp3');
+    
+    const sorteio = Math.random();
+    if (sorteio > 0.5) {
+        ganharItem("Pilha de Lanterna");
+        alert("Você achou energia! 🔋");
+    } else {
+        alert("A gaveta está vazia e amassada...");
+    }
+}
+
+// IA 2: Bloqueio de Segurança para o Google
+if (window.location.hostname.includes("google")) {
+    console.log("Modo Grátis Ativado: Divirta-se na Savana!");
+}
+// IA 3: Criando a lógica da Fogueira
+const fogueiras = [
+    { x: 100, y: 200 }, // Posição 1 na Savana
+    { x: 500, y: 800 }  // Posição 2 perto da Floresta
+];
+
+function verificarZonaSegura(jogadorPos) {
+    let estaSeguro = false;
+
+    fogueiras.forEach(fogueira => {
+        // Se a distância entre o jogador e a fogueira for menor que 50 pixels
+        let distancia = calcularDistancia(jogadorPos, fogueira);
+        
+        if (distancia < 50) {
+            estaSeguro = true;
+            tempoParado = 0; // IA 2: Reseta o tempo de AFK para zero!
+            exibirEscudoBrilhante(); // IA 3: Efeito visual de proteção
+        }
+    });
+
+    if (estaSeguro) {
+        console.log("IA 1: Jogador está na Zona Segura. The Faker não pode atacar.");
+        theFaker.estado = "confuso_fora_da_luz";
+    }
+}
+200800theFaker.estado50let fingindoDeMorto = false;
+
+// Aperte a tecla "Espaço" para fingir de morto
+window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+        fingindoDeMorto = true;
+        player.sprite = 'pose_estátua.png'; // O personagem deita ou fica parado
+        console.log("IA 2: Jogador está camuflado na Savana.");
+    }
+});
+
+window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') {
+        fingindoDeMorto = false;
+    }
+});
+
+// Lógica do The Faker na Savana
+function logicaTheFakerSavana() {
+    if (theFaker.vendoJogador && !fingindoDeMorto) {
+        theFaker.correr(30); // 30km/h em direção ao jogador
+    } else if (fingindoDeMorto) {
+        theFaker.ficarConfuso(); // Ele passa direto e não te vê!
+    }
+}
+player.spritedocument.body.style.backgroundColor// IA 3: Criando o ambiente limpo do Modo Kids
+function carregarMapaKids() {
+    // 1. Limpeza Total (Garante que não sobrou nada do modo 18+)
+    const elementosPerigosos = document.querySelectorAll('.sangue, .corpo, .sustos-reais');
+    elementosPerigosos.forEach(el => el.remove());
+
+    // 2. Definindo o fundo do Mapa (Estilo Cartoon)
+    document.body.style.backgroundColor = "#87CEEB"; // Azul Céu
+    document.body.style.backgroundImage = "radial-gradient(#ffffff 10%, transparent 10%)"; // Pintinhas brancas
+    document.body.style.backgroundSize = "50px 50px";
+
+    console.log("IA 2 diz: Mapa higienizado e seguro para 8 anos!");
+}
+
+// Chamar a função assim que o jogo abrir
+carregarMapaKids();
+document.body.style.backgroundSizedocument.body.style.backgroundImage8
